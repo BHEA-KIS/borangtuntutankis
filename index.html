@@ -103,10 +103,29 @@ function buatPad(id) {
 }
 function kanvas(id, label) { return '<label for="' + id + '">' + label + '</label><canvas id="' + id + '" role="img" aria-label="Ruang tandatangan"></canvas><button type="button" class="btn dua kecil" id="' + id + 'X">Padam tandatangan</button>'; }
 
+/* ---- Pemohon tanpa kod ---- */
+function papAwam(betul) {
+  kod = ''; borangId = ''; el('nav').hidden = el('bar').hidden = true; main.innerHTML = '<p>Memuatkan…</p>';
+  el('siapa').innerHTML = '<button class="btn dua kecil" id="bMasuk">Log masuk Ketua/Pentadbir</button>';
+  el('bMasuk').onclick = function () { papMasuk(); };
+  return api('awam').then(function (d) {
+    saya = { awam: true, nama: '', emel: 'awam', jawatan: '', senaraiKetua: d.senaraiKetua };
+    if (!betul) return;
+    return api('bukaBetul', betul).then(function (r) { bukaPembetulan(r, betul.token); }).catch(function (e) { ralatDlg(e); });
+  }).then(function () { el('bar').hidden = false; papBorang(); window.scrollTo(0, 0); })
+    .catch(function (e) { main.innerHTML = '<div id="r"></div><p><button class="btn" id="bCuba">Cuba lagi</button></p>'; mesej('r', e.message); el('bCuba').onclick = function () { papAwam(betul); }; });
+}
+function bukaPembetulan(r, token) {
+  var k = saya.senaraiKetua.filter(function (x) { return x.nama === r.namaKetua; })[0];
+  if (!draf()[r.id] || draf()[r.id].token !== token) simpanDraf(r.id, { _id: r.id, betul: r.sebab, token: token, bulan: r.bulan, nama: r.nama, emel: r.emel, jawatan: r.jawatan, program: r.program, ketua: k && k.kunci, baris: r.baris });
+  borangId = r.id;
+}
+
 /* ---- Log masuk ---- */
 function papMasuk(ralat) {
-  el('nav').hidden = el('bar').hidden = true; el('siapa').textContent = '';
-  main.innerHTML = '<div style="max-width:400px;margin:40px auto"><h1>Borang Tuntutan/Bayaran</h1><form id="fm"><label>Kod akses<input id="kod" autocomplete="off" autocapitalize="characters" required placeholder="XXXXX-XXXXX"></label><label class="semak" style="margin-top:12px"><input type="checkbox" id="ingat" checked><span>Ingat saya di peranti ini</span></label><div id="r"></div><p style="margin-top:14px"><button class="btn">Log masuk</button></p></form>' +
+  el('nav').hidden = el('bar').hidden = true; el('siapa').innerHTML = '<button class="btn dua kecil" id="bAwam">Kembali ke borang</button>';
+  el('bAwam').onclick = function () { papAwam(); };
+  main.innerHTML = '<div style="max-width:400px;margin:40px auto"><h1>Log masuk Ketua/Pentadbir</h1><p class="dim">Pemohon tidak perlu log masuk. Tekan "Kembali ke borang" untuk mengisi tuntutan.</p><form id="fm"><label>Kod akses<input id="kod" autocomplete="off" autocapitalize="characters" required placeholder="XXXXX-XXXXX"></label><label class="semak" style="margin-top:12px"><input type="checkbox" id="ingat" checked><span>Ingat saya di peranti ini</span></label><div id="r"></div><p style="margin-top:14px"><button class="btn">Log masuk</button></p></form>' +
     '<h2>Belum ada kod atau terlupa?</h2><form id="fk"><label>E-mel yang didaftarkan<input id="ek" type="email" required autocomplete="email"></label><div id="rk"></div><p style="margin-top:14px"><button class="btn dua">Hantar kod ke e-mel saya</button></p></form></div>';
   if (ralat) mesej('r', ralat);
   el('fm').onsubmit = function (e) { e.preventDefault(); kod = el('kod').value.trim(); ingat = el('ingat').checked; sibuk(e.target.querySelector('button'), mula()).catch(function (x) { mesej('r', x.message); }); };
@@ -119,7 +138,7 @@ function mula() {
   return api('masuk').then(function (d) {
     saya = d; borangId = ''; try { sessionStorage.setItem('tuntutan:kod', kod); } catch (e) {} if (ingat) simpan('tuntutan:kod', kod);
     el('siapa').innerHTML = esc(d.nama) + ' &nbsp;<button class="btn dua kecil" id="keluar">Log keluar</button>';
-    el('keluar').onclick = function () { kod = ''; try { sessionStorage.removeItem('tuntutan:kod'); } catch (e) {} simpan('tuntutan:kod', null); papMasuk(); };
+    el('keluar').onclick = function () { kod = ''; try { sessionStorage.removeItem('tuntutan:kod'); } catch (e) {} simpan('tuntutan:kod', null); papAwam(); };
     var t = { '#sah': 'sah', '#rekod': 'rekod' }[location.hash]; pergi(t === 'sah' && !saya.ketua ? 'rekod' : t || 'borang');
   });
 }
@@ -142,7 +161,7 @@ function simpanDraf(id, isi) { var d = draf(); if (isi) d[id] = isi; else delete
 function lukisDraf() {
   var d = draf(), k = Object.keys(d).filter(function (id) { return id !== borangId; });
   el('drafS').innerHTML = k.length ? '<h2>Borang belum disimpan (' + k.length + ')</h2>' + k.map(function (id) {
-    return '<div class="rek" data-id="' + esc(id) + '"><div><b>' + esc('Tuntutan ' + (d[id].bulan ? namaBulan(d[id].bulan) : '')) + '</b><div class="dim">' + (d[id].baris || []).filter(function (b) { return b.tugasan; }).length + ' tugasan' + (d[id].betul ? ' · pembetulan tuntutan yang dikembalikan' : '') + '</div></div><div class="aksi"><button type="button" class="btn dua kecil" data-a="s">Sambung</button><button type="button" class="btn dua kecil" data-a="b">Buang</button></div></div>';
+    return '<div class="rek" data-id="' + esc(id) + '"><div><b>' + esc('Tuntutan ' + (d[id].bulan ? namaBulan(d[id].bulan) : '') + (saya.awam && d[id].nama ? ' - ' + d[id].nama : '')) + '</b><div class="dim">' + (d[id].baris || []).filter(function (b) { return b.tugasan; }).length + ' tugasan' + (d[id].betul ? ' · pembetulan tuntutan yang dikembalikan' : '') + '</div></div><div class="aksi"><button type="button" class="btn dua kecil" data-a="s">Sambung</button><button type="button" class="btn dua kecil" data-a="b">Buang</button></div></div>';
   }).join('') : '';
   el('drafS').onclick = function (e) {
     var a = e.target.dataset.a; if (!a) return;
@@ -164,13 +183,14 @@ function papBorang() {
   if (!d) borangId = 'p' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12) + 'x';
   main.innerHTML = '<h1>Borang Tuntutan/Bayaran</h1><p class="dim">Isi satu borang bagi setiap bulan. Borang akan dihantar kepada Ketua/Pengetua untuk disahkan.</p><p><button type="button" class="btn dua kecil" id="bBaru">Mulakan borang kosong</button></p><div id="drafS"></div>' +
     (d && d.betul ? '<div class="mesej bad"><b>Dikembalikan untuk dibetulkan:</b> ' + esc(d.betul) + '</div>' : '') +
-    '<form id="fb" novalidate autocomplete="off"><h2>Maklumat pemohon</h2><div class="grid"><label>Bagi bulan<select name="bulan">' + pilihanBulan(d && d.bulan || M.hariIni.slice(0, 7)) + '</select></label><label>Nama<input name="nama" readonly value="' + esc(saya.nama) + '"></label>' +
+    '<form id="fb" novalidate autocomplete="off"><h2>Maklumat pemohon</h2><div class="grid"><label>Bagi bulan<select name="bulan">' + pilihanBulan(d && d.bulan || M.hariIni.slice(0, 7)) + '</select></label><label>Nama<input name="nama" maxlength="200" ' + (saya.awam ? 'required value="' + esc(d && d.nama) : 'readonly value="' + esc(saya.nama)) + '"></label>' +
+    (saya.awam ? '<label class="penuh">E-mel (borang yang disahkan akan dihantar ke sini)<input name="emel" type="email" required maxlength="200" value="' + esc(d && d.emel) + '"></label>' : '') +
     '<label>Jawatan<input name="jawatan" required maxlength="200" value="' + esc(d ? d.jawatan : saya.jawatan) + '"></label><label>Program<input name="program" required maxlength="200" value="' + esc(d && d.program) + '"></label></div>' +
     '<h2>A. Butiran tugasan</h2><div id="tugas"></div><p><button type="button" class="btn dua" id="bTambah">Tambah tugasan</button></p>' +
     '<h2>B. Perakuan</h2><p>Saya mengaku butir-butir yang dinyatakan di atas adalah benar.</p>' + kanvas('ttA', 'Tandatangan pemohon') + '<p class="dim" style="margin-top:8px">Tandatangan ini dicetak pada perakuan dan pada ruang tandatangan setiap tugasan. Tarikh perakuan ialah tarikh borang dihantar.</p>' +
-    '<h2>C. Pengesahan Ketua/Pengetua</h2>' + (ketua.length ? '<label>Hantar kepada<select name="emelKetua" required><option value="">Pilih Ketua/Pengetua</option>' + ketua.map(function (k) {
-      return '<option value="' + esc(k.emel) + '"' + (d && d.emelKetua === k.emel || ketua.length === 1 ? ' selected' : '') + '>' + esc(k.nama + (k.jawatan ? ' (' + k.jawatan + ')' : '')) + '</option>'; }).join('') + '</select></label>' :
-      '<div class="mesej bad">Belum ada Ketua/Pengetua lain yang didaftarkan. Pentadbir perlu menambahnya dalam tab Urus sebelum tuntutan ini boleh dihantar.</div>') + '<div id="r"></div></form>';
+    '<h2>C. Pengesahan Ketua/Pengetua</h2>' + (ketua.length ? '<label>Hantar kepada<select name="ketua" required><option value="">Pilih Ketua/Pengetua</option>' + ketua.map(function (k) {
+      return '<option' + (d && d.ketua === k.kunci || ketua.length === 1 ? ' selected' : '') + ' value="' + esc(k.kunci) + '">' + esc(k.kunci) + '</option>'; }).join('') + '</select></label>' :
+      '<div class="mesej bad">Belum ada Ketua/Pengetua yang didaftarkan. Pentadbir perlu menambahnya dalam tab Urus sebelum tuntutan ini boleh dihantar.</div>') + '<div id="r"></div></form>';
   var f = el('fb'); pad.a = buatPad('ttA');
   (d && d.baris && d.baris.length ? d.baris : [{}]).forEach(tambahBaris);
   f.oninput = simpanBorang;
@@ -195,7 +215,7 @@ function bacaBaris() {
   return [].map.call(el('tugas').children, function (x) { var o = {}; [].forEach.call(x.querySelectorAll('[data-k]'), function (i) { o[i.dataset.k] = i.value.trim(); }); return o; });
 }
 function simpanBorang() {
-  var lama = draf()[borangId] || {}, o = { _id: borangId, betul: lama.betul, baris: bacaBaris() };
+  var lama = draf()[borangId] || {}, o = { _id: borangId, betul: lama.betul, token: lama.token, baris: bacaBaris() };
   new FormData(el('fb')).forEach(function (v, k) { o[k] = v; }); simpanDraf(borangId, o); kira();
 }
 function kira() {
@@ -216,22 +236,22 @@ function semak() {
   if (!f.checkValidity()) { f.reportValidity(); return; }
   var ralat = (semakBaris(a) || [])[1] || (!pad.a.ada && 'Tandatangan pemohon diperlukan.') || (!saya.senaraiKetua.length && 'Belum ada Ketua/Pengetua untuk mengesahkan tuntutan ini.');
   if (ralat) { mesej('r', ralat); el('r').scrollIntoView({ block: 'center' }); return; }
-  var b = { id: id, bulan: f.elements.bulan.value, jawatan: f.elements.jawatan.value, program: f.elements.program.value, emelKetua: f.elements.emelKetua.value, baris: a, ttPemohon: pad.a.data() };
-  var luar = a.filter(function (x) { return x.tarikh.slice(0, 7) !== b.bulan; }).length, k = f.elements.emelKetua, d = el('dlg');
-  d.innerHTML = '<h1>Hantar tuntutan?</h1><p>Bagi bulan <b>' + namaBulan(b.bulan) + '</b><br>' + a.length + ' tugasan, <b>' + jumlah(a) + ' jam</b></p><p>Dihantar kepada <b>' + esc(k.options[k.selectedIndex].text) + '</b> untuk disahkan.</p>' +
+  var b = { id: id, bulan: f.elements.bulan.value, jawatan: f.elements.jawatan.value, program: f.elements.program.value, ketua: f.elements.ketua.value, token: (draf()[id] || {}).token, nama: f.elements.nama.value, emel: saya.awam ? f.elements.emel.value.trim() : '', baris: a, ttPemohon: pad.a.data() };
+  var luar = a.filter(function (x) { return x.tarikh.slice(0, 7) !== b.bulan; }).length, k = f.elements.ketua, d = el('dlg');
+  d.innerHTML = '<h1>Hantar tuntutan?</h1><p>Bagi bulan <b>' + namaBulan(b.bulan) + '</b><br>' + a.length + ' tugasan, <b>' + jumlah(a) + ' jam</b></p><p>Dihantar kepada <b>' + esc(k.options[k.selectedIndex].text) + '</b> untuk disahkan.</p>' + (saya.awam ? '<p>Borang yang disahkan akan diemel kepada <b>' + esc(b.emel) + '</b>. Pastikan e-mel ini betul.</p>' : '') +
     (luar ? '<div class="mesej bad">' + luar + ' tugasan bertarikh di luar bulan ' + namaBulan(b.bulan) + '. Semak dahulu jika ini tersilap.</div>' : '') +
     '<div id="r2"></div><div class="kanan"><button class="btn dua" id="dB">Kembali</button><button class="btn" id="dS">Hantar tuntutan</button></div>';
   d.showModal(); el('dB').onclick = function () { d.close(); };
   el('dS').onclick = function (e) {
     el('dB').disabled = true;
-    sibuk(e.target, api('hantar', { borang: b })).then(function (r) {
+    sibuk(e.target, api(saya.awam ? 'hantarAwam' : 'hantar', { borang: b })).then(function (r) {
       simpanDraf(id); borangId = ''; el('bar').hidden = true;
       var gagal = r.statusEmel.indexOf('Dihantar') !== 0, ke = 'borang';
-      d.innerHTML = '<h1>Tuntutan dihantar</h1><p>Tuntutan disimpan dan sedang menunggu pengesahan ' + esc(r.namaKetua) + '. Anda akan menerima e-mel apabila ia disahkan.</p><div class="mesej ' + (gagal ? 'bad' : 'ok') + '">E-mel kepada Ketua/Pengetua: ' + esc(r.statusEmel) + (gagal ? '. Cuba hantar semula dari tab Rekod.' : '') + '</div><div class="kanan"><button class="btn dua" id="dP">Muat turun PDF</button><button class="btn dua" id="dT">Lihat rekod</button><button class="btn" id="dN">Selesai</button></div>';
-      el('dP').onclick = function (x) { sibuk(x.target, api('pdf', { id: r.id })).then(muatTurun).catch(function (y) { mesej2(d, y.message); }); };
+      d.innerHTML = '<h1>Tuntutan dihantar</h1><p>Tuntutan disimpan dan sedang menunggu pengesahan ' + esc(r.namaKetua) + '. Anda akan menerima e-mel apabila ia disahkan.</p><div class="mesej ' + (gagal ? 'bad' : 'ok') + '">E-mel kepada Ketua/Pengetua: ' + esc(r.statusEmel) + (gagal ? '. ' + (saya.awam ? 'Sila maklumkan kepada Ketua/Pengetua sendiri.' : 'Cuba hantar semula dari tab Rekod.') : '') + '</div><div class="kanan"><button class="btn dua" id="dP">Muat turun PDF</button><button class="btn dua" id="dT"' + (saya.awam ? ' hidden' : '') + '>Lihat rekod</button><button class="btn" id="dN">Selesai</button></div>';
+      el('dP').onclick = function (x) { sibuk(x.target, saya.awam ? api('pdfAwam', { id: r.id, emel: b.emel }) : api('pdf', { id: r.id })).then(muatTurun).catch(function (y) { mesej2(d, y.message); }); };
       el('dT').onclick = function () { ke = 'rekod'; d.close(); };
       el('dN').onclick = function () { d.close(); };
-      d.onclose = function () { d.onclose = null; pergi(ke); };
+      d.onclose = function () { d.onclose = null; saya.awam ? papAwam() : pergi(ke); };
     }).catch(function (x) { el('dB').disabled = false; mesej('r2', x.message); });
   };
 }
@@ -250,7 +270,7 @@ function papSah() {
   }).catch(function (e) { if (el('r')) mesej('r', e.message); });
 }
 function semakSah(r) {
-  main.innerHTML = '<p><button class="btn dua kecil" id="bB">Kembali ke senarai</button></p><h1>' + esc(r.nama) + '</h1><p>Tuntutan bagi bulan <b>' + namaBulan(r.bulan) + '</b><br>' + esc(r.jawatan) + ' · ' + esc(r.program) + '</p>' +
+  main.innerHTML = '<p><button class="btn dua kecil" id="bB">Kembali ke senarai</button></p><h1>' + esc(r.nama) + '</h1><p>Tuntutan bagi bulan <b>' + namaBulan(r.bulan) + '</b><br>' + esc(r.jawatan) + ' · ' + esc(r.program) + '<br>' + esc(r.emelPemohon) + '</p><p class="dim">Pemohon mengisi nama dan e-mel sendiri tanpa log masuk. Pastikan tuntutan ini benar daripada orang yang dinamakan.</p>' +
     (r.amaran.length ? '<div class="mesej bad"><b>Semak waktu yang mungkin dituntut dua kali:</b><br>' + r.amaran.map(esc).join('<br>') + '</div>' : '') +
     '<h2>Butiran tugasan</h2>' + jadualTugasan(r.baris) + '<p style="margin-top:12px">Jumlah: <b>' + r.jumlahJam + ' jam</b></p><p><button class="btn dua kecil" id="bP">Muat turun PDF</button></p>' +
     '<h2>Pengesahan Ketua/Pengetua</h2><div class="grid"><label>Nama<input readonly value="' + esc(saya.nama) + '"></label><label>Jawatan<input id="jS" maxlength="200" value="' + esc(saya.jawatan) + '"></label></div><div style="margin-top:16px">' + kanvas('ttK', 'Tandatangan Ketua/Pengetua') + '</div><p class="dim" style="margin-top:8px">Cop kolej dan tarikh hari ini dicetak pada borang selepas disahkan.</p><div id="r2s"></div>' +
@@ -308,8 +328,7 @@ function tapis() {
     var id = e.target.closest('.rek').dataset.id, r = rekod.filter(function (x) { return x.id === id; })[0];
     if (a === 'pdf') return sibuk(e.target, api('pdf', { id: id })).then(muatTurun).catch(ralatDlg);
     if (a === 'betul') {
-      if (!draf()[id]) simpanDraf(id, { _id: id, betul: r.sebab, bulan: r.bulan, jawatan: r.jawatan, program: r.program, emelKetua: r.emelKetua, baris: r.baris });
-      borangId = id; pergi('borang'); return;
+      bukaPembetulan(r); pergi('borang'); return;
     }
     if (a === 'padam') return tanya('Padam rekod ini?', 'Tuntutan ' + r.nama + ' bagi ' + namaBulan(r.bulan) + ' akan dipadam daripada sistem dan tidak boleh dikembalikan. PDF dipindahkan ke Trash dalam Google Drive.', 'Padam rekod', function () {
       return api('padamRekod', { id: id }).then(function () { rekod.splice(rekod.indexOf(r), 1); tapis(); });
@@ -332,16 +351,14 @@ function lukisUrus(d) {
   if (!el('r')) return;
   var jad = function (k, b) { return '<div class="skrol"><table><thead><tr>' + k.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + (b.join('') || '<tr><td colspan="' + k.length + '">Belum ada.</td></tr>') + '</tbody></table></div>'; };
   el('r').innerHTML = '<p><a class="btn dua kecil" target="_blank" rel="noopener" href="' + esc(d.folderUrl) + '">Folder PDF di Drive</a> <a class="btn dua kecil" target="_blank" rel="noopener" href="' + esc(d.sheetUrl) + '">Pangkalan data (Sheets)</a></p><p class="dim">Hanya pentadbir boleh membuka halaman ini, folder PDF dan pangkalan data.</p><div id="r3"></div>' +
-    '<h2>Pengguna (' + d.pengguna.length + ')</h2><p class="dim">Pemohon menghantar tuntutan sendiri. Ketua juga boleh mengesahkan tuntutan yang dihantar kepadanya. Pentadbir boleh mengesahkan dan melihat semua tuntutan. Kongsikan pautan sistem sahaja; mereka boleh meminta kod sendiri di halaman log masuk.</p>' + jad(['Nama', 'Kod akses', ''], d.pengguna.map(function (p, i) { return '<tr><td><b>' + esc(p.nama) + '</b>' + (p.peranan === 'Pemohon' ? '' : ' (' + esc(p.peranan) + ')') + '<div class="dim">' + esc(p.emel) + (p.jawatan ? ' · ' + esc(p.jawatan) : '') + '</div></td><td><code>' + esc(p.kod) + '</code></td><td class="n"><button class="btn dua kecil" data-i="' + i + '">Sunting</button></td></tr>'; })) +
-    '<h2>Tambah pengguna</h2><form data-t="tambahPengguna">' + medanPengguna({}) + '<p style="margin-top:12px"><button class="btn">Tambah pengguna</button></p></form>' +
-    '<h2>Tambah ramai sekali gus</h2><form data-t="ramai"><label>Satu orang satu baris: Nama, e-mel, jawatan<textarea name="teks" required placeholder="Ahmad bin Ali, ahmad@contoh.my, Pensyarah"></textarea></label><p class="dim" style="margin-top:6px">Boleh juga disalin terus daripada tiga lajur dalam Sheets atau Excel. Semua ditambah sebagai Pemohon.</p><p><button class="btn">Tambah semua</button></p></form>';
+    '<h2>Pengguna (' + d.pengguna.length + ')</h2><p class="dim">Daftarkan Ketua/Pengetua dan pentadbir sahaja; pemohon tidak perlu didaftarkan. Nama di sini dipaparkan dalam pilihan Ketua/Pengetua pada borang. Mereka boleh meminta kod sendiri di halaman log masuk.</p>' + jad(['Nama', 'Kod akses', ''], d.pengguna.map(function (p, i) { return '<tr><td><b>' + esc(p.nama) + '</b>' + (p.peranan === 'Pemohon' ? '' : ' (' + esc(p.peranan) + ')') + '<div class="dim">' + esc(p.emel) + (p.jawatan ? ' · ' + esc(p.jawatan) : '') + '</div></td><td><code>' + esc(p.kod) + '</code></td><td class="n"><button class="btn dua kecil" data-i="' + i + '">Sunting</button></td></tr>'; })) +
+    '<h2>Tambah pengguna</h2><form data-t="tambahPengguna">' + medanPengguna({}) + '<p style="margin-top:12px"><button class="btn">Tambah pengguna</button></p></form>';
   [].forEach.call(main.querySelectorAll('[data-i]'), function (b) { b.onclick = function () { suntingDlg(d.pengguna[b.dataset.i]); }; });
   [].forEach.call(main.querySelectorAll('form'), function (f) {
     f.onsubmit = function (e) {
       e.preventDefault(); var o = {}; new FormData(f).forEach(function (v, k) { o[k] = v; });
       var t = f.dataset.t;
       if (t === 'tambahPengguna') o = { senarai: [o] };
-      if (t === 'ramai') { t = 'tambahPengguna'; o = { senarai: pecah(o.teks) }; }
       sibuk(f.querySelector('button'), api(t, o)).then(function (x) {
         lukisUrus(x);
         var l = x.langkau || [];
@@ -350,16 +367,8 @@ function lukisUrus(d) {
   });
 }
 
-function pecah(t) {
-  return t.split(/\r?\n/).filter(function (b) { return b.trim(); }).map(function (b) {
-    // Nama boleh mengandungi koma, jadi cari medan e-mel dahulu.
-    var m = b.split(b.indexOf('\t') >= 0 ? '\t' : ',').map(function (x) { return x.trim(); }), i = 0;
-    while (i < m.length && m[i].indexOf('@') < 0) i++;
-    return { nama: m.slice(0, i).join(', '), emel: m[i] || '', jawatan: m.slice(i + 1).join(', ') };
-  });
-}
 function medanPengguna(p) {
-  return '<div class="grid"><label>Nama<input name="nama" required value="' + esc(p.nama) + '"></label><label>E-mel<input name="emel" type="email" required value="' + esc(p.emel) + '"></label><label>Jawatan<input name="jawatan" maxlength="200" value="' + esc(p.jawatan) + '"></label><label>Peranan<select name="peranan">' + pilihan(['Pemohon', 'Ketua', 'Pentadbir'], p.peranan) + '</select></label></div>';
+  return '<div class="grid"><label>Nama<input name="nama" required value="' + esc(p.nama) + '"></label><label>E-mel<input name="emel" type="email" required value="' + esc(p.emel) + '"></label><label>Jawatan<input name="jawatan" maxlength="200" value="' + esc(p.jawatan) + '"></label><label>Peranan<select name="peranan">' + pilihan((p.peranan === 'Pemohon' ? ['Pemohon'] : []).concat('Ketua', 'Pentadbir'), p.peranan) + '</select></label></div>';
 }
 function suntingDlg(p) {
   var d = el('dlg'), diri = p.emel.toLowerCase() === saya.emel;
@@ -375,5 +384,14 @@ function suntingDlg(p) {
   };
 }
 
-{ try { kod = sessionStorage.getItem('tuntutan:kod') || ''; } catch (e) {} kod = kod || ambil('tuntutan:kod') || ''; if (kod) { main.innerHTML = '<p>Memuatkan…</p>'; mula().catch(function (e) { papMasuk(e.message); }); } else papMasuk(); }
+(function () {
+  var b = location.hash.match(/^#betul=([\w-]+)\.(\w+)$/);
+  // Buang kunci pembetulan daripada bar alamat supaya ia tidak tersalin bersama pautan.
+  if (b) { history.replaceState(null, '', location.pathname); papAwam({ id: b[1], token: b[2] }); return; }
+  try { kod = sessionStorage.getItem('tuntutan:kod') || ''; } catch (e) {}
+  kod = kod || ambil('tuntutan:kod') || '';
+  if (kod) { main.innerHTML = '<p>Memuatkan…</p>'; mula().catch(function (e) { papMasuk(e.message); }); }
+  else if (location.hash === '#sah' || location.hash === '#rekod') papMasuk();
+  else papAwam();
+})();
 </script></body></html>
