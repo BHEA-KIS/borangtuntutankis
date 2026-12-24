@@ -8,7 +8,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .dalam{max-width:900px;margin:0 auto;padding:0 16px}
 header .dalam{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
 header img{height:46px}#siapa{margin-left:auto;font-size:14px;color:var(--dim)}
-nav{display:flex;gap:4px;max-width:900px;margin:0 auto;padding:0 16px}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:900px;margin:0 auto;padding:0 16px}
 nav button{border:0;background:none;padding:10px 14px;font:inherit;color:var(--dim);border-bottom:3px solid transparent;cursor:pointer}
 nav button.on{color:var(--navy);font-weight:600;border-color:var(--blue)}
 main.dalam{padding-top:24px;padding-bottom:110px}
@@ -42,7 +42,7 @@ dialog{border:0;border-radius:10px;padding:24px;max-width:480px;width:calc(100% 
 .semak{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}.semak input{width:20px;height:20px;margin:2px 0 0;flex:none}
 .kanan{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
 code{font-size:15px;background:var(--soft);padding:2px 6px;border-radius:4px;white-space:nowrap}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.tugas .tiga{grid-template-columns:1fr 1fr}.tugas .tiga label:first-child{grid-column:1/-1}#siapa{margin-left:0;width:100%}}
+@media(max-width:700px){nav{padding:0 8px;gap:0}nav button{padding:10px 8px;font-size:15px}.grid{grid-template-columns:1fr}.tugas .tiga{grid-template-columns:1fr 1fr}.tugas .tiga label:first-child{grid-column:1/-1}#siapa{margin-left:0;width:100%}}
 </style></head><body>
 <header><div class="dalam"><img id="logo" alt="Kolej Islam As-Sofa"><div id="siapa"></div></div><nav id="nav" hidden></nav></header>
 <main class="dalam" id="main"></main>
@@ -75,7 +75,7 @@ function namaBulan(b) { return M.bulan[Number(b.slice(5)) - 1] + ' ' + b.slice(0
 function minit(t) { return Number(t.slice(0, 2)) * 60 + Number(t.slice(3)); }
 function jam(b) { return b.mula && b.tamat && b.tamat > b.mula ? (minit(b.tamat) - minit(b.mula)) / 60 : 0; }
 function jumlah(a) { return Math.round(a.reduce(function (n, b) { return n + jam(b); }, 0) * 100) / 100; }
-function lencana(s) { return '<span class="lencana' + (s === 'Disahkan' ? ' ok' : s === 'Dikembalikan' ? ' bad' : '') + '">' + esc(s) + '</span>'; }
+function lencana(s) { return '<span class="lencana' + (s === 'Disahkan' || s === 'Dibayar' ? ' ok' : s === 'Dikembalikan' ? ' bad' : '') + '">' + esc(s) + '</span>'; }
 function jadualTugasan(a) {
   return '<div class="skrol"><table><thead><tr><th>Bil.</th><th>Tugasan</th><th>Tarikh</th><th>Mula</th><th>Tamat</th></tr></thead><tbody>' + a.map(function (b, i) {
     return '<tr><td>' + (i + 1) + '.</td><td>' + esc(b.tugasan) + '</td><td style="white-space:nowrap">' + tkh(b.tarikh) + '</td><td>' + esc(b.mula) + '</td><td>' + esc(b.tamat) + '</td></tr>';
@@ -106,7 +106,7 @@ function kanvas(id, label) { return '<label for="' + id + '">' + label + '</labe
 /* ---- Pemohon tanpa kod ---- */
 function papAwam(betul) {
   kod = ''; borangId = ''; el('nav').hidden = el('bar').hidden = true; main.innerHTML = '<p>Memuatkan…</p>';
-  el('siapa').innerHTML = '<button class="btn dua kecil" id="bMasuk">Log masuk Ketua/Pentadbir</button>';
+  el('siapa').innerHTML = '<button class="btn dua kecil" id="bMasuk">Log masuk staf</button>';
   el('bMasuk').onclick = function () { papMasuk(); };
   return api('awam').then(function (d) {
     saya = { awam: true, nama: '', emel: 'awam', jawatan: '', senaraiKetua: d.senaraiKetua };
@@ -125,7 +125,7 @@ function bukaPembetulan(r, token) {
 function papMasuk(ralat) {
   el('nav').hidden = el('bar').hidden = true; el('siapa').innerHTML = '<button class="btn dua kecil" id="bAwam">Kembali ke borang</button>';
   el('bAwam').onclick = function () { papAwam(); };
-  main.innerHTML = '<div style="max-width:400px;margin:40px auto"><h1>Log masuk Ketua/Pentadbir</h1><p class="dim">Pemohon tidak perlu log masuk. Tekan "Kembali ke borang" untuk mengisi tuntutan.</p><form id="fm"><label>Kod akses<input id="kod" autocomplete="off" autocapitalize="characters" required placeholder="XXXXX-XXXXX"></label><label class="semak" style="margin-top:12px"><input type="checkbox" id="ingat" checked><span>Ingat saya di peranti ini</span></label><div id="r"></div><p style="margin-top:14px"><button class="btn">Log masuk</button></p></form>' +
+  main.innerHTML = '<div style="max-width:400px;margin:40px auto"><h1>Log masuk staf</h1><p class="dim">Untuk Ketua/Pengetua, Kewangan dan pentadbir. Pemohon tidak perlu log masuk. Tekan "Kembali ke borang" untuk mengisi tuntutan.</p><form id="fm"><label>Kod akses<input id="kod" autocomplete="off" autocapitalize="characters" required placeholder="XXXXX-XXXXX"></label><label class="semak" style="margin-top:12px"><input type="checkbox" id="ingat" checked><span>Ingat saya di peranti ini</span></label><div id="r"></div><p style="margin-top:14px"><button class="btn">Log masuk</button></p></form>' +
     '<h2>Belum ada kod atau terlupa?</h2><form id="fk"><label>E-mel yang didaftarkan<input id="ek" type="email" required autocomplete="email"></label><div id="rk"></div><p style="margin-top:14px"><button class="btn dua">Hantar kod ke e-mel saya</button></p></form></div>';
   if (ralat) mesej('r', ralat);
   el('fm').onsubmit = function (e) { e.preventDefault(); kod = el('kod').value.trim(); ingat = el('ingat').checked; sibuk(e.target.querySelector('button'), mula()).catch(function (x) { mesej('r', x.message); }); };
@@ -139,15 +139,16 @@ function mula() {
     saya = d; borangId = ''; try { sessionStorage.setItem('tuntutan:kod', kod); } catch (e) {} if (ingat) simpan('tuntutan:kod', kod);
     el('siapa').innerHTML = esc(d.nama) + ' &nbsp;<button class="btn dua kecil" id="keluar">Log keluar</button>';
     el('keluar').onclick = function () { kod = ''; try { sessionStorage.removeItem('tuntutan:kod'); } catch (e) {} simpan('tuntutan:kod', null); papAwam(); };
-    var t = { '#sah': 'sah', '#rekod': 'rekod' }[location.hash]; pergi(t === 'sah' && !saya.ketua ? 'rekod' : t || 'borang');
+    var t = { '#sah': 'sah', '#rekod': 'rekod', '#bayar': 'bayar' }[location.hash] || (saya.kewangan && !saya.admin ? 'bayar' : 'borang');
+    pergi((t === 'sah' && !saya.ketua) || (t === 'bayar' && !saya.kewangan) ? 'rekod' : t);
   });
 }
 function pergi(t) {
-  var tab = [['borang', 'Borang'], ['rekod', 'Rekod']].concat(saya.ketua ? [['sah', 'Pengesahan']] : []).concat(saya.admin ? [['urus', 'Urus']] : []);
+  var tab = [['borang', 'Borang'], ['rekod', 'Rekod']].concat(saya.ketua ? [['sah', 'Pengesahan']] : []).concat(saya.kewangan ? [['bayar', 'Bayaran']] : []).concat(saya.admin ? [['urus', 'Urus']] : []);
   el('nav').hidden = false; el('bar').hidden = t !== 'borang';
   el('nav').innerHTML = tab.map(function (x) { return '<button data-t="' + x[0] + '"' + (x[0] === t ? ' class="on" aria-current="page"' : '') + '>' + x[1] + '</button>'; }).join('');
   el('nav').onclick = function (e) { if (e.target.dataset.t) pergi(e.target.dataset.t); };
-  ({ borang: papBorang, rekod: papRekod, sah: papSah, urus: papUrus })[t](); window.scrollTo(0, 0);
+  ({ borang: papBorang, rekod: papRekod, sah: papSah, bayar: papBayar, urus: papUrus })[t](); window.scrollTo(0, 0);
 }
 
 /* ---- Borang ---- */
@@ -291,21 +292,52 @@ function semakSah(r) {
     el('fe').onsubmit = function (e) { e.preventDefault(); sibuk(el('dS'), api('kembalikan', { id: r.id, sebab: e.target.elements.sebab.value })).then(function (x) { d.close(); selesaiSah('Tuntutan dikembalikan', x); }).catch(function (x) { mesej('r2', x.message); }); };
   };
 }
-function selesaiSah(tajuk, r) {
+function statusKewangan(r) {
+  var ok = r.statusKewangan.indexOf('Dihantar') === 0;
+  return '<div class="mesej ' + (ok ? 'ok' : 'bad') + '">E-mel kepada Kewangan: ' + esc(r.statusKewangan) + (ok ? '' : '. Hantar semula dari tab Rekod selepas ini.') + '</div>';
+}
+function selesaiSah(tajuk, r, ke) {
   var d = el('dlg'), gagal = r.statusEmel.indexOf('Dihantar') !== 0;
-  d.innerHTML = '<h1>' + tajuk + '</h1><p>' + esc(r.nama) + ' · ' + namaBulan(r.bulan) + '</p><div class="mesej ' + (gagal ? 'bad' : 'ok') + '">E-mel kepada pemohon: ' + esc(r.statusEmel) + (gagal ? '. Cuba hantar semula dari tab Rekod.' : '') + '</div><div class="kanan"><button class="btn" id="dN">Selesai</button></div>';
+  d.innerHTML = '<h1>' + tajuk + '</h1><p>' + esc(r.nama) + ' · ' + namaBulan(r.bulan) + '</p><div class="mesej ' + (gagal ? 'bad' : 'ok') + '">E-mel kepada pemohon: ' + esc(r.statusEmel) + (gagal ? '. Cuba hantar semula dari tab Rekod.' : '') + '</div>' + (r.status === 'Disahkan' ? statusKewangan(r) : '') + '<div class="kanan"><button class="btn" id="dN">Selesai</button></div>';
   el('dN').onclick = function () { d.close(); };
-  d.onclose = function () { d.onclose = null; pergi('sah'); }; d.showModal();
+  d.onclose = function () { d.onclose = null; pergi(ke || 'sah'); }; d.showModal();
+}
+
+/* ---- Bayaran (Kewangan) ---- */
+function papBayar() {
+  main.innerHTML = '<h1>Bayaran tuntutan</h1><p class="dim">Tuntutan yang sudah disahkan dan belum dibayar.</p><div id="r">Memuatkan…</div>';
+  api('rekod').then(function (d) {
+    if (!el('r')) return;
+    var a = d.filter(function (r) { return r.bolehBayar; });
+    el('r').innerHTML = a.length ? a.map(function (r) {
+      return '<div class="rek" data-id="' + esc(r.id) + '"><div><b>' + esc(r.nama) + '</b><div>' + namaBulan(r.bulan) + ' · ' + esc(r.program) + '</div><div class="dim">' + esc(r.jawatan) + ' · ' + esc(r.emelPemohon) + '</div><div class="dim">Disahkan oleh ' + esc(r.namaKetua) + ' pada ' + tkh(r.tarikhSah) + '</div></div><div class="pct">' + r.jumlahJam + ' jam<small>' + r.baris.length + ' tugasan</small></div>' +
+        '<details style="grid-column:1/-1;margin:8px 0 0"><summary>Butiran tugasan</summary>' + jadualTugasan(r.baris) + '</details><div class="aksi"><button class="btn kecil" data-a="bayar">Tandakan sudah dibayar</button><button class="btn dua kecil" data-a="pdf">Muat turun PDF</button></div></div>';
+    }).join('') : '<p>Tiada tuntutan yang menunggu bayaran.</p>';
+    el('r').onclick = function (e) {
+      var t = e.target.dataset.a; if (!t) return;
+      var r = a.filter(function (x) { return x.id === e.target.closest('.rek').dataset.id; })[0];
+      if (t === 'pdf') sibuk(e.target, api('pdf', { id: r.id })).then(muatTurun).catch(ralatDlg); else bayarDlg(r);
+    };
+  }).catch(function (e) { if (el('r')) mesej('r', e.message); });
+}
+function bayarDlg(r) {
+  var d = el('dlg');
+  d.innerHTML = '<h1>Tandakan sudah dibayar?</h1><p>' + esc(r.nama) + ' · ' + namaBulan(r.bulan) + ' · ' + r.jumlahJam + ' jam</p><form id="fe"><label>Tarikh bayaran<input name="tarikh" type="date" required value="' + M.hariIni + '"></label><label style="margin-top:12px">Rujukan bayaran (pilihan)<input name="rujukan" maxlength="200" autocomplete="off"></label><p class="dim" style="margin-top:8px">Ini hanya merekodkan bayaran yang sudah dibuat. Pemohon akan dimaklumkan melalui e-mel.</p><div id="r2"></div><div class="kanan"><button type="button" class="btn dua" id="dB">Batal</button><button class="btn" id="dS">Sudah dibayar</button></div></form>';
+  d.showModal(); el('dB').onclick = function () { d.close(); };
+  el('fe').onsubmit = function (e) {
+    e.preventDefault(); var f = e.target.elements;
+    sibuk(el('dS'), api('bayar', { id: r.id, tarikh: f.tarikh.value, rujukan: f.rujukan.value })).then(function (x) { d.close(); selesaiSah('Bayaran direkodkan', x, 'bayar'); }).catch(function (x) { mesej('r2', x.message); });
+  };
 }
 
 /* ---- Rekod ---- */
 function papRekod() {
-  main.innerHTML = '<h1>Rekod tuntutan</h1><p class="dim">' + (saya.admin ? 'Semua tuntutan.' : saya.ketua ? 'Tuntutan anda dan tuntutan yang dihantar kepada anda.' : 'Tuntutan anda.') + '</p><div id="r">Memuatkan…</div>';
+  main.innerHTML = '<h1>Rekod tuntutan</h1><p class="dim">' + (saya.admin ? 'Semua tuntutan.' : saya.kewangan ? 'Tuntutan yang sudah disahkan dan dibayar.' : saya.ketua ? 'Tuntutan anda dan tuntutan yang dihantar kepada anda.' : 'Tuntutan anda.') + '</p><div id="r">Memuatkan…</div>';
   api('rekod').then(function (d) {
     rekod = d; if (!el('r')) return;
     var bln = []; d.forEach(function (x) { if (bln.indexOf(x.bulan) < 0) bln.push(x.bulan); }); bln.sort().reverse();
-    el('r').innerHTML = '<div class="grid"><label>Bulan<select id="fS"><option value="">Semua bulan</option>' + bln.map(function (b) { return '<option value="' + b + '">' + namaBulan(b) + '</option>'; }).join('') + '</select></label><label>Status<select id="fP"><option value="">Semua status</option>' + pilihan(['Menunggu pengesahan', 'Disahkan', 'Dikembalikan']) + '</select></label>' +
-      '<label class="penuh"' + (saya.ketua ? '' : ' hidden') + '>Cari nama atau program<input id="fC" type="search"></label></div><div id="hasil"></div>';
+    el('r').innerHTML = '<div class="grid"><label>Bulan<select id="fS"><option value="">Semua bulan</option>' + bln.map(function (b) { return '<option value="' + b + '">' + namaBulan(b) + '</option>'; }).join('') + '</select></label><label>Status<select id="fP"><option value="">Semua status</option>' + pilihan(['Menunggu pengesahan', 'Disahkan', 'Dibayar', 'Dikembalikan']) + '</select></label>' +
+      '<label class="penuh"' + (saya.ketua || saya.kewangan ? '' : ' hidden') + '>Cari nama atau program<input id="fC" type="search"></label></div><div id="hasil"></div>';
     el('fS').onchange = el('fP').onchange = el('fC').oninput = tapis; tapis();
   }).catch(function (e) { if (el('r')) mesej('r', e.message); });
 }
@@ -313,13 +345,15 @@ function tapis() {
   var s = el('fS').value, g = el('fP').value, c = el('fC').value.toLowerCase();
   var d = rekod.filter(function (r) { return (!s || r.bulan === s) && (!g || r.status === g) && (r.nama + ' ' + r.program).toLowerCase().indexOf(c) >= 0; });
   var bil = function (t) { return d.filter(function (r) { return r.status === t; }); };
-  var sah = bil('Disahkan'), h = '';
-  if (d.length) h = '<div class="angka"><div><b>' + d.length + '</b>tuntutan</div><div><b>' + bil('Menunggu pengesahan').length + '</b>menunggu</div><div><b>' + sah.length + '</b>disahkan</div><div><b>' + Math.round(sah.reduce(function (n, r) { return n + r.jumlahJam; }, 0) * 100) / 100 + '</b>jam disahkan</div></div>';
+  var h = '';
+  if (d.length) h = '<div class="angka"><div><b>' + d.length + '</b>tuntutan</div><div><b>' + bil('Menunggu pengesahan').length + '</b>menunggu pengesahan</div><div><b>' + bil('Disahkan').length + '</b>menunggu bayaran</div><div><b>' + bil('Dibayar').length + '</b>dibayar</div></div>';
   h += d.length ? d.map(function (r) {
-    return '<div class="rek" data-id="' + esc(r.id) + '"><div><b>' + esc(r.nama) + '</b> ' + lencana(r.status) + '<div>' + namaBulan(r.bulan) + ' · ' + esc(r.program) + '</div><div class="dim">Dihantar ' + esc(r.dicipta) + ' · Ketua/Pengetua: ' + esc(r.namaKetua) + (r.status === 'Disahkan' ? ' (' + tkh(r.tarikhSah) + ')' : '') + '</div><div class="dim">E-mel: ' + esc(r.statusEmel) + '</div>' +
+    return '<div class="rek" data-id="' + esc(r.id) + '"><div><b>' + esc(r.nama) + '</b> ' + lencana(r.status) + '<div>' + namaBulan(r.bulan) + ' · ' + esc(r.program) + '</div><div class="dim">Dihantar ' + esc(r.dicipta) + ' · Ketua/Pengetua: ' + esc(r.namaKetua) + (r.tarikhSah ? ' (' + tkh(r.tarikhSah) + ')' : '') + '</div><div class="dim">E-mel: ' + esc(r.statusEmel) + '</div>' + (r.tarikhSah ? '<div class="dim">E-mel Kewangan: ' + esc(r.statusKewangan || 'Belum dihantar') + '</div>' : '') +
+      (r.status === 'Dibayar' ? '<div class="t0">Dibayar pada ' + tkh(r.tarikhBayar) + (r.rujukanBayar ? ' · Rujukan: ' + esc(r.rujukanBayar) : '') + '</div>' : '') +
       (r.status === 'Dikembalikan' ? '<div class="t2">Sebab: ' + esc(r.sebab) + '</div>' : '') + '</div><div class="pct">' + r.jumlahJam + ' jam<small>' + r.baris.length + ' tugasan</small></div>' +
       '<details style="grid-column:1/-1;margin:8px 0 0"><summary>Butiran tugasan</summary>' + jadualTugasan(r.baris) + '</details><div class="aksi">' + (r.milik && r.status === 'Dikembalikan' ? '<button class="btn kecil" data-a="betul">Betulkan dan hantar semula</button>' : '') +
       '<button class="btn dua kecil" data-a="pdf">Muat turun PDF</button><button class="btn dua kecil" data-a="emel">' + (r.statusEmel.indexOf('Dihantar') === 0 ? 'Hantar semula e-mel' : 'Hantar e-mel') + '</button>' +
+      (r.status === 'Disahkan' && (saya.ketua || saya.kewangan) ? '<button class="btn dua kecil" data-a="kew">' + (r.statusKewangan.indexOf('Dihantar') === 0 ? 'Hantar semula ke Kewangan' : 'Hantar ke Kewangan') + '</button>' : '') +
       (saya.admin ? '<a class="btn dua kecil" target="_blank" rel="noopener" href="' + esc(r.pdfUrl) + '">Buka di Drive</a><button class="btn dua kecil" data-a="padam">Padam</button>' : '') + '</div></div>';
   }).join('') : '<p style="margin-top:20px">Tiada tuntutan untuk pilihan ini.</p>';
   el('hasil').innerHTML = h;
@@ -327,6 +361,7 @@ function tapis() {
     var a = e.target.dataset.a; if (!a) return;
     var id = e.target.closest('.rek').dataset.id, r = rekod.filter(function (x) { return x.id === id; })[0];
     if (a === 'pdf') return sibuk(e.target, api('pdf', { id: id })).then(muatTurun).catch(ralatDlg);
+    if (a === 'kew') return tanya('Hantar ke Kewangan?', 'Borang ' + r.nama + ' bagi ' + namaBulan(r.bulan) + ' akan diemel kepada Bahagian Kewangan.', 'Hantar', function () { return api('emelKewangan', { id: id }).then(function (b) { rekod[rekod.indexOf(r)] = b; tapis(); }); });
     if (a === 'betul') {
       bukaPembetulan(r); pergi('borang'); return;
     }
@@ -351,7 +386,7 @@ function lukisUrus(d) {
   if (!el('r')) return;
   var jad = function (k, b) { return '<div class="skrol"><table><thead><tr>' + k.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + (b.join('') || '<tr><td colspan="' + k.length + '">Belum ada.</td></tr>') + '</tbody></table></div>'; };
   el('r').innerHTML = '<p><a class="btn dua kecil" target="_blank" rel="noopener" href="' + esc(d.folderUrl) + '">Folder PDF di Drive</a> <a class="btn dua kecil" target="_blank" rel="noopener" href="' + esc(d.sheetUrl) + '">Pangkalan data (Sheets)</a></p><p class="dim">Hanya pentadbir boleh membuka halaman ini, folder PDF dan pangkalan data.</p><div id="r3"></div>' +
-    '<h2>Pengguna (' + d.pengguna.length + ')</h2><p class="dim">Daftarkan Ketua/Pengetua dan pentadbir sahaja; pemohon tidak perlu didaftarkan. Nama di sini dipaparkan dalam pilihan Ketua/Pengetua pada borang. Mereka boleh meminta kod sendiri di halaman log masuk.</p>' + jad(['Nama', 'Kod akses', ''], d.pengguna.map(function (p, i) { return '<tr><td><b>' + esc(p.nama) + '</b>' + (p.peranan === 'Pemohon' ? '' : ' (' + esc(p.peranan) + ')') + '<div class="dim">' + esc(p.emel) + (p.jawatan ? ' · ' + esc(p.jawatan) : '') + '</div></td><td><code>' + esc(p.kod) + '</code></td><td class="n"><button class="btn dua kecil" data-i="' + i + '">Sunting</button></td></tr>'; })) +
+    '<h2>Pengguna (' + d.pengguna.length + ')</h2><p class="dim">Daftarkan Ketua/Pengetua, Kewangan dan pentadbir sahaja; pemohon tidak perlu didaftarkan. Nama Ketua dan pentadbir dipaparkan dalam pilihan pada borang. Semua pengguna Kewangan menerima e-mel apabila tuntutan disahkan. Mereka boleh meminta kod sendiri di halaman log masuk.</p>' + jad(['Nama', 'Kod akses', ''], d.pengguna.map(function (p, i) { return '<tr><td><b>' + esc(p.nama) + '</b>' + (p.peranan === 'Pemohon' ? '' : ' (' + esc(p.peranan) + ')') + '<div class="dim">' + esc(p.emel) + (p.jawatan ? ' · ' + esc(p.jawatan) : '') + '</div></td><td><code>' + esc(p.kod) + '</code></td><td class="n"><button class="btn dua kecil" data-i="' + i + '">Sunting</button></td></tr>'; })) +
     '<h2>Tambah pengguna</h2><form data-t="tambahPengguna">' + medanPengguna({}) + '<p style="margin-top:12px"><button class="btn">Tambah pengguna</button></p></form>';
   [].forEach.call(main.querySelectorAll('[data-i]'), function (b) { b.onclick = function () { suntingDlg(d.pengguna[b.dataset.i]); }; });
   [].forEach.call(main.querySelectorAll('form'), function (f) {
@@ -368,7 +403,7 @@ function lukisUrus(d) {
 }
 
 function medanPengguna(p) {
-  return '<div class="grid"><label>Nama<input name="nama" required value="' + esc(p.nama) + '"></label><label>E-mel<input name="emel" type="email" required value="' + esc(p.emel) + '"></label><label>Jawatan<input name="jawatan" maxlength="200" value="' + esc(p.jawatan) + '"></label><label>Peranan<select name="peranan">' + pilihan((p.peranan === 'Pemohon' ? ['Pemohon'] : []).concat('Ketua', 'Pentadbir'), p.peranan) + '</select></label></div>';
+  return '<div class="grid"><label>Nama<input name="nama" required value="' + esc(p.nama) + '"></label><label>E-mel<input name="emel" type="email" required value="' + esc(p.emel) + '"></label><label>Jawatan<input name="jawatan" maxlength="200" value="' + esc(p.jawatan) + '"></label><label>Peranan<select name="peranan">' + pilihan((p.peranan === 'Pemohon' ? ['Pemohon'] : []).concat('Ketua', 'Kewangan', 'Pentadbir'), p.peranan) + '</select></label></div>';
 }
 function suntingDlg(p) {
   var d = el('dlg'), diri = p.emel.toLowerCase() === saya.emel;
@@ -391,7 +426,7 @@ function suntingDlg(p) {
   try { kod = sessionStorage.getItem('tuntutan:kod') || ''; } catch (e) {}
   kod = kod || ambil('tuntutan:kod') || '';
   if (kod) { main.innerHTML = '<p>Memuatkan…</p>'; mula().catch(function (e) { papMasuk(e.message); }); }
-  else if (location.hash === '#sah' || location.hash === '#rekod') papMasuk();
+  else if (location.hash === '#sah' || location.hash === '#rekod' || location.hash === '#bayar') papMasuk();
   else papAwam();
 })();
 </script></body></html>
