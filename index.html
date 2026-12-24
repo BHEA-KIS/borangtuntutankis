@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Borang Tuntutan KIS</title>
+<style>
+:root{--navy:#0b3f66;--blue:#0b6fa4;--soft:#e8f2f8;--line:#cddbe5;--ink:#15293a;--dim:#566b7b;--ok:#17704a;--warn:#8a5a00;--bad:#a8322a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f4f7f9;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.dalam{max-width:900px;margin:0 auto;padding:0 16px}
+header .dalam{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+header img{height:46px}#siapa{margin-left:auto;font-size:14px;color:var(--dim)}
+nav{display:flex;gap:4px;max-width:900px;margin:0 auto;padding:0 16px}
+nav button{border:0;background:none;padding:10px 14px;font:inherit;color:var(--dim);border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--navy);font-weight:600;border-color:var(--blue)}
+main.dalam{padding-top:24px;padding-bottom:110px}
+h1{font-size:24px;line-height:1.25;margin:0 0 6px;color:var(--navy)}h2{font-size:18px;margin:32px 0 12px;color:var(--navy)}
+h3{font-size:16px;margin:22px 0 4px}p{margin:0 0 12px}.dim{color:var(--dim);font-size:14px}
+label{display:block;font-weight:600;font-size:14px}
+tr:last-child>td{border-bottom:0}
+input,select,textarea{width:100%;margin-top:5px;padding:10px 11px;font:inherit;font-weight:400;color:inherit;background:#fff;border:1px solid #9fb4c3;border-radius:6px}
+textarea{min-height:104px;resize:vertical}
+:focus-visible{outline:3px solid #7fc0e4;outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.penuh{grid-column:1/-1}
+.tugas{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:10px}.tugas .atas{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.tugas .tiga{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-top:12px}
+.lencana{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:20px;background:#fff3d9;color:var(--warn)}.lencana.ok{background:#e6f4ec;color:var(--ok)}.lencana.bad{background:#fdf0ee;color:var(--bad)}
+details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;font-size:15px}
+.btn{display:inline-block;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.dua{background:#fff;color:var(--navy);border-color:#9fb4c3}.btn.kecil{padding:6px 11px;font-size:14px}.btn:disabled{opacity:.55;cursor:wait}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line)}
+.bar .dalam{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}.bar .btn{margin-left:auto}
+.bar strong{font-size:20px;font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%;max-width:440px;height:154px;background:#fff;border:1px solid #9fb4c3;border-radius:6px;touch-action:none;margin:5px 0 8px}
+.mesej{padding:11px 14px;border-radius:6px;margin:14px 0;background:var(--soft)}.mesej.bad{background:#fdf0ee;color:var(--bad)}.mesej.ok{background:#e6f4ec;color:var(--ok)}
+.angka{display:flex;flex-wrap:wrap;gap:10px 36px;margin:18px 0}.angka div{font-size:14px;color:var(--dim)}.angka b{display:block;font-size:26px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.skrol{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--dim);border-bottom:1px solid #9fb4c3;padding:8px 12px 8px 0}td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rek{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:4px 16px}
+.rek .pct{text-align:right;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.rek .pct small{display:block;font-size:13px;font-weight:600}
+.rek .aksi{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.t0{color:var(--ok)}.t1{color:var(--warn)}.t2{color:var(--bad)}
+dialog{border:0;border-radius:10px;padding:24px;max-width:480px;width:calc(100% - 32px);color:inherit}dialog::backdrop{background:rgba(10,35,55,.5)}
+.semak{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}.semak input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.kanan{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+code{font-size:15px;background:var(--soft);padding:2px 6px;border-radius:4px;white-space:nowrap}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.tugas .tiga{grid-template-columns:1fr 1fr}.tugas .tiga label:first-child{grid-column:1/-1}#siapa{margin-left:0;width:100%}}
+</style></head><body>
+<header><div class="dalam"><img id="logo" alt="Kolej Islam As-Sofa"><div id="siapa"></div></div><nav id="nav" hidden></nav></header>
+<main class="dalam" id="main"></main>
+<div class="bar" id="bar" hidden><div class="dalam"><div><strong id="barSkor"></strong><div class="dim" id="barTeks"></div></div><button class="btn" id="btnSemak">Semak &amp; hantar</button></div></div>
+<dialog id="dlg"></dialog>
+<script>
+var M = {"logo":"data:image/png;base64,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","bulan":["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"],"had":40,"api":"https://script.google.com/macros/s/AKfycbzZORv4d2iZerbwCrJCmyNP0sIcdwqhAmPAtyrFE6A_mUrSFHwwXGr5_MFYJKffOL2oHQ/exec"};
+var el = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+var main = el('main'), kod = '', saya = null, rekod = [], pad = {}, ingat = false, borangId = '';
+M.hariIni = new Date(Date.now() + 288e5).toISOString().slice(0, 10);
+el('logo').src = M.logo;
+
+function api(t, p) {
+  p = p || {}; p.kod = kod;
+  return hantarLuar(t, p);
+}
+/* Tanpa kuki, jadi Google tidak tahu dan tidak peduli akaun mana yang dibuka dalam pelayar. */
+function hantarLuar(t, p) {
+  return fetch(M.api, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ t: t, p: p }) })
+    .then(function (r) { return r.json(); })
+    .catch(function () { throw new Error('Sambungan gagal. Semak internet dan cuba lagi.'); })
+    .then(function (r) { if (!r.ok) throw new Error(r.ralat); return r.data; });
+}
+function simpan(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+function ambil(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function mesej(id, t, jenis) { el(id).innerHTML = t ? '<div class="mesej ' + (jenis || 'bad') + '" role="alert">' + esc(t) + '</div>' : ''; }
+function sibuk(b, janji) { var asal = b.textContent; b.disabled = true; b.textContent = 'Sebentar…'; var siap = function () { b.disabled = false; b.textContent = asal; }; janji.then(siap, siap); return janji; }
+function namaBulan(b) { return M.bulan[Number(b.slice(5)) - 1] + ' ' + b.slice(0, 4); }
+function minit(t) { return Number(t.slice(0, 2)) * 60 + Number(t.slice(3)); }
+function jam(b) { return b.mula && b.tamat && b.tamat > b.mula ? (minit(b.tamat) - minit(b.mula)) / 60 : 0; }
+function jumlah(a) { return Math.round(a.reduce(function (n, b) { return n + jam(b); }, 0) * 100) / 100; }
+function lencana(s) { return '<span class="lencana' + (s === 'Disahkan' ? ' ok' : s === 'Dikembalikan' ? ' bad' : '') + '">' + esc(s) + '</span>'; }
+function jadualTugasan(a) {
+  return '<div class="skrol"><table><thead><tr><th>Bil.</th><th>Tugasan</th><th>Tarikh</th><th>Mula</th><th>Tamat</th></tr></thead><tbody>' + a.map(function (b, i) {
+    return '<tr><td>' + (i + 1) + '.</td><td>' + esc(b.tugasan) + '</td><td style="white-space:nowrap">' + tkh(b.tarikh) + '</td><td>' + esc(b.mula) + '</td><td>' + esc(b.tamat) + '</td></tr>';
+  }).join('') + '</tbody></table></div>';
+}
+function tkh(t) { return String(t).split('-').reverse().join('/'); }
+function pilihan(a, v) { return a.map(function (x) { return '<option' + (x === v ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join(''); }
+function muatTurun(f) {
+  var b = atob(f.base64), u = new Uint8Array(b.length);
+  for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([u], { type: 'application/pdf' })); a.download = f.nama;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function buatPad(id) {
+  var c = el(id), x = c.getContext('2d'), lukis = false, p = { ada: false };
+  c.width = 440; c.height = 154; x.lineWidth = 2.4; x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#10243f';
+  var pos = function (e) { var r = c.getBoundingClientRect(); return [(e.clientX - r.left) * 440 / r.width, (e.clientY - r.top) * 154 / r.height]; };
+  c.onpointerdown = function (e) { lukis = true; c.setPointerCapture(e.pointerId); var q = pos(e); x.beginPath(); x.moveTo(q[0], q[1]); e.preventDefault(); };
+  c.onpointermove = function (e) { if (!lukis) return; var q = pos(e); x.lineTo(q[0], q[1]); x.stroke(); p.ada = true; };
+  c.onpointerup = c.onpointercancel = function () { lukis = false; };
+  p.data = function () { return p.ada ? c.toDataURL('image/png') : ''; };
+  p.padam = function () { x.clearRect(0, 0, 440, 154); p.ada = false; };
+  el(id + 'X').onclick = p.padam;
+  return p;
+}
+function kanvas(id, label) { return '<label for="' + id + '">' + label + '</label><canvas id="' + id + '" role="img" aria-label="Ruang tandatangan"></canvas><button type="button" class="btn dua kecil" id="' + id + 'X">Padam tandatangan</button>'; }
+
+/* ---- Log masuk ---- */
+function papMasuk(ralat) {
+  el('nav').hidden = el('bar').hidden = true; el('siapa').textContent = '';
+  main.innerHTML = '<div style="max-width:400px;margin:40px auto"><h1>Borang Tuntutan/Bayaran</h1><form id="fm"><label>Kod akses<input id="kod" autocomplete="off" autocapitalize="characters" required placeholder="XXXXX-XXXXX"></label><label class="semak" style="margin-top:12px"><input type="checkbox" id="ingat" checked><span>Ingat saya di peranti ini</span></label><div id="r"></div><p style="margin-top:14px"><button class="btn">Log masuk</button></p></form>' +
+    '<h2>Belum ada kod atau terlupa?</h2><form id="fk"><label>E-mel yang didaftarkan<input id="ek" type="email" required autocomplete="email"></label><div id="rk"></div><p style="margin-top:14px"><button class="btn dua">Hantar kod ke e-mel saya</button></p></form></div>';
+  if (ralat) mesej('r', ralat);
+  el('fm').onsubmit = function (e) { e.preventDefault(); kod = el('kod').value.trim(); ingat = el('ingat').checked; sibuk(e.target.querySelector('button'), mula()).catch(function (x) { mesej('r', x.message); }); };
+  el('fk').onsubmit = function (e) {
+    e.preventDefault();
+    sibuk(e.target.querySelector('button'), api('mintaKod', { emel: el('ek').value })).then(function () { mesej('rk', 'Jika e-mel ini berdaftar, kod akan sampai sebentar lagi. Semak juga folder spam. Jika tiada, hubungi pentadbir.', 'ok'); }).catch(function (x) { mesej('rk', x.message); });
+  };
+}
+function mula() {
+  return api('masuk').then(function (d) {
+    saya = d; borangId = ''; try { sessionStorage.setItem('tuntutan:kod', kod); } catch (e) {} if (ingat) simpan('tuntutan:kod', kod);
+    el('siapa').innerHTML = esc(d.nama) + ' &nbsp;<button class="btn dua kecil" id="keluar">Log keluar</button>';
+    el('keluar').onclick = function () { kod = ''; try { sessionStorage.removeItem('tuntutan:kod'); } catch (e) {} simpan('tuntutan:kod', null); papMasuk(); };
+    var t = { '#sah': 'sah', '#rekod': 'rekod' }[location.hash]; pergi(t === 'sah' && !saya.ketua ? 'rekod' : t || 'borang');
+  });
+}
+function pergi(t) {
+  var tab = [['borang', 'Borang'], ['rekod', 'Rekod']].concat(saya.ketua ? [['sah', 'Pengesahan']] : []).concat(saya.admin ? [['urus', 'Urus']] : []);
+  el('nav').hidden = false; el('bar').hidden = t !== 'borang';
+  el('nav').innerHTML = tab.map(function (x) { return '<button data-t="' + x[0] + '"' + (x[0] === t ? ' class="on" aria-current="page"' : '') + '>' + x[1] + '</button>'; }).join('');
+  el('nav').onclick = function (e) { if (e.target.dataset.t) pergi(e.target.dataset.t); };
+  ({ borang: papBorang, rekod: papRekod, sah: papSah, urus: papUrus })[t](); window.scrollTo(0, 0);
+}
+
+/* ---- Borang ---- */
+/* Setiap borang yang belum disimpan ada draf sendiri, supaya borang baharu tidak menimpa yang lama. */
+function draf() {
+  var d; try { d = JSON.parse(ambil('tuntutan:draf:' + saya.emel) || '{}') || {}; } catch (e) { d = {}; }
+  if (d._id) { var o = {}; o[d._id] = d; d = o; }
+  return d;
+}
+function simpanDraf(id, isi) { var d = draf(); if (isi) d[id] = isi; else delete d[id]; simpan('tuntutan:draf:' + saya.emel, JSON.stringify(d)); }
+function lukisDraf() {
+  var d = draf(), k = Object.keys(d).filter(function (id) { return id !== borangId; });
+  el('drafS').innerHTML = k.length ? '<h2>Borang belum disimpan (' + k.length + ')</h2>' + k.map(function (id) {
+    return '<div class="rek" data-id="' + esc(id) + '"><div><b>' + esc('Tuntutan ' + (d[id].bulan ? namaBulan(d[id].bulan) : '')) + '</b><div class="dim">' + (d[id].baris || []).filter(function (b) { return b.tugasan; }).length + ' tugasan' + (d[id].betul ? ' · pembetulan tuntutan yang dikembalikan' : '') + '</div></div><div class="aksi"><button type="button" class="btn dua kecil" data-a="s">Sambung</button><button type="button" class="btn dua kecil" data-a="b">Buang</button></div></div>';
+  }).join('') : '';
+  el('drafS').onclick = function (e) {
+    var a = e.target.dataset.a; if (!a) return;
+    var id = e.target.closest('.rek').dataset.id;
+    if (a === 's') { borangId = id; papBorang(); return; }
+    tanya('Buang borang ini?', 'Maklumat dalam borang yang belum disimpan ini akan hilang.', 'Buang', function () { simpanDraf(id); lukisDraf(); return Promise.resolve(); });
+  };
+}
+function pilihanBulan(v) {
+  // Dari bulan depan hingga setahun ke belakang.
+  var t = Number(M.hariIni.slice(0, 4)), b = Number(M.hariIni.slice(5, 7)), a = [], h = '';
+  for (var i = 1; i >= -12; i--) { var n = t * 12 + b - 1 + i; a.push(Math.floor(n / 12) + '-' + ('0' + (n % 12 + 1)).slice(-2)); }
+  if (a.indexOf(v) < 0) a.push(v);
+  a.forEach(function (x) { h += '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + namaBulan(x) + '</option>'; });
+  return h;
+}
+function papBorang() {
+  var d = draf()[borangId], ketua = saya.senaraiKetua;
+  if (!d) borangId = 'p' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12) + 'x';
+  main.innerHTML = '<h1>Borang Tuntutan/Bayaran</h1><p class="dim">Isi satu borang bagi setiap bulan. Borang akan dihantar kepada Ketua/Pengetua untuk disahkan.</p><p><button type="button" class="btn dua kecil" id="bBaru">Mulakan borang kosong</button></p><div id="drafS"></div>' +
+    (d && d.betul ? '<div class="mesej bad"><b>Dikembalikan untuk dibetulkan:</b> ' + esc(d.betul) + '</div>' : '') +
+    '<form id="fb" novalidate autocomplete="off"><h2>Maklumat pemohon</h2><div class="grid"><label>Bagi bulan<select name="bulan">' + pilihanBulan(d && d.bulan || M.hariIni.slice(0, 7)) + '</select></label><label>Nama<input name="nama" readonly value="' + esc(saya.nama) + '"></label>' +
+    '<label>Jawatan<input name="jawatan" required maxlength="200" value="' + esc(d ? d.jawatan : saya.jawatan) + '"></label><label>Program<input name="program" required maxlength="200" value="' + esc(d && d.program) + '"></label></div>' +
+    '<h2>A. Butiran tugasan</h2><div id="tugas"></div><p><button type="button" class="btn dua" id="bTambah">Tambah tugasan</button></p>' +
+    '<h2>B. Perakuan</h2><p>Saya mengaku butir-butir yang dinyatakan di atas adalah benar.</p>' + kanvas('ttA', 'Tandatangan pemohon') + '<p class="dim" style="margin-top:8px">Tandatangan ini dicetak pada perakuan dan pada ruang tandatangan setiap tugasan. Tarikh perakuan ialah tarikh borang dihantar.</p>' +
+    '<h2>C. Pengesahan Ketua/Pengetua</h2>' + (ketua.length ? '<label>Hantar kepada<select name="emelKetua" required><option value="">Pilih Ketua/Pengetua</option>' + ketua.map(function (k) {
+      return '<option value="' + esc(k.emel) + '"' + (d && d.emelKetua === k.emel || ketua.length === 1 ? ' selected' : '') + '>' + esc(k.nama + (k.jawatan ? ' (' + k.jawatan + ')' : '')) + '</option>'; }).join('') + '</select></label>' :
+      '<div class="mesej bad">Belum ada Ketua/Pengetua lain yang didaftarkan. Pentadbir perlu menambahnya dalam tab Urus sebelum tuntutan ini boleh dihantar.</div>') + '<div id="r"></div></form>';
+  var f = el('fb'); pad.a = buatPad('ttA');
+  (d && d.baris && d.baris.length ? d.baris : [{}]).forEach(tambahBaris);
+  f.oninput = simpanBorang;
+  el('bTambah').onclick = function () {
+    if (bacaBaris().length >= M.had) { mesej('r', 'Paling banyak ' + M.had + ' tugasan bagi satu borang.'); return; }
+    tambahBaris({}); simpanBorang(); el('tugas').lastChild.querySelector('input').focus();
+  };
+  el('tugas').onclick = function (e) {
+    if (!e.target.dataset.buang) return;
+    e.target.closest('.tugas').remove(); if (!el('tugas').children.length) tambahBaris({}); nomborBaris(); simpanBorang();
+  };
+  el('bBaru').onclick = function () { borangId = ''; papBorang(); window.scrollTo(0, 0); }; lukisDraf();
+  f.onsubmit = function (e) { e.preventDefault(); }; el('btnSemak').onclick = semak; kira();
+}
+function tambahBaris(b) {
+  var x = document.createElement('div'); x.className = 'tugas';
+  x.innerHTML = '<div class="atas"><b></b><button type="button" class="btn dua kecil" data-buang="1">Buang</button></div><label>Tugasan<input data-k="tugasan" required maxlength="200" value="' + esc(b.tugasan) + '"></label><div class="tiga"><label>Tarikh<input data-k="tarikh" type="date" required value="' + esc(b.tarikh) + '"></label><label>Mula<input data-k="mula" type="time" required value="' + esc(b.mula) + '"></label><label>Tamat<input data-k="tamat" type="time" required value="' + esc(b.tamat) + '"></label></div>';
+  el('tugas').appendChild(x); nomborBaris();
+}
+function nomborBaris() { [].forEach.call(el('tugas').children, function (x, i) { x.querySelector('.atas b').textContent = 'Tugasan ' + (i + 1); }); }
+function bacaBaris() {
+  return [].map.call(el('tugas').children, function (x) { var o = {}; [].forEach.call(x.querySelectorAll('[data-k]'), function (i) { o[i.dataset.k] = i.value.trim(); }); return o; });
+}
+function simpanBorang() {
+  var lama = draf()[borangId] || {}, o = { _id: borangId, betul: lama.betul, baris: bacaBaris() };
+  new FormData(el('fb')).forEach(function (v, k) { o[k] = v; }); simpanDraf(borangId, o); kira();
+}
+function kira() {
+  var a = bacaBaris();
+  el('barSkor').textContent = jumlah(a) + ' jam';
+  el('barTeks').textContent = a.filter(function (b) { return b.tugasan && b.tarikh && jam(b); }).length + ' tugasan lengkap';
+}
+function semakBaris(a) {
+  for (var i = 0; i < a.length; i++) {
+    if (a[i].tamat <= a[i].mula) return [i, 'Tugasan ' + (i + 1) + ': waktu tamat mesti selepas waktu mula.'];
+    for (var j = 0; j < i; j++) if (a[i].tarikh === a[j].tarikh && a[i].mula < a[j].tamat && a[j].mula < a[i].tamat) return [i, 'Waktu tugasan ' + (j + 1) + ' dan ' + (i + 1) + ' bertindih.'];
+  }
+  return null;
+}
+function semak() {
+  var f = el('fb'), a = bacaBaris(), id = borangId;
+  mesej('r', '');
+  if (!f.checkValidity()) { f.reportValidity(); return; }
+  var ralat = (semakBaris(a) || [])[1] || (!pad.a.ada && 'Tandatangan pemohon diperlukan.') || (!saya.senaraiKetua.length && 'Belum ada Ketua/Pengetua untuk mengesahkan tuntutan ini.');
+  if (ralat) { mesej('r', ralat); el('r').scrollIntoView({ block: 'center' }); return; }
+  var b = { id: id, bulan: f.elements.bulan.value, jawatan: f.elements.jawatan.value, program: f.elements.program.value, emelKetua: f.elements.emelKetua.value, baris: a, ttPemohon: pad.a.data() };
+  var luar = a.filter(function (x) { return x.tarikh.slice(0, 7) !== b.bulan; }).length, k = f.elements.emelKetua, d = el('dlg');
+  d.innerHTML = '<h1>Hantar tuntutan?</h1><p>Bagi bulan <b>' + namaBulan(b.bulan) + '</b><br>' + a.length + ' tugasan, <b>' + jumlah(a) + ' jam</b></p><p>Dihantar kepada <b>' + esc(k.options[k.selectedIndex].text) + '</b> untuk disahkan.</p>' +
+    (luar ? '<div class="mesej bad">' + luar + ' tugasan bertarikh di luar bulan ' + namaBulan(b.bulan) + '. Semak dahulu jika ini tersilap.</div>' : '') +
+    '<div id="r2"></div><div class="kanan"><button class="btn dua" id="dB">Kembali</button><button class="btn" id="dS">Hantar tuntutan</button></div>';
+  d.showModal(); el('dB').onclick = function () { d.close(); };
+  el('dS').onclick = function (e) {
+    el('dB').disabled = true;
+    sibuk(e.target, api('hantar', { borang: b })).then(function (r) {
+      simpanDraf(id); borangId = ''; el('bar').hidden = true;
+      var gagal = r.statusEmel.indexOf('Dihantar') !== 0, ke = 'borang';
+      d.innerHTML = '<h1>Tuntutan dihantar</h1><p>Tuntutan disimpan dan sedang menunggu pengesahan ' + esc(r.namaKetua) + '. Anda akan menerima e-mel apabila ia disahkan.</p><div class="mesej ' + (gagal ? 'bad' : 'ok') + '">E-mel kepada Ketua/Pengetua: ' + esc(r.statusEmel) + (gagal ? '. Cuba hantar semula dari tab Rekod.' : '') + '</div><div class="kanan"><button class="btn dua" id="dP">Muat turun PDF</button><button class="btn dua" id="dT">Lihat rekod</button><button class="btn" id="dN">Selesai</button></div>';
+      el('dP').onclick = function (x) { sibuk(x.target, api('pdf', { id: r.id })).then(muatTurun).catch(function (y) { mesej2(d, y.message); }); };
+      el('dT').onclick = function () { ke = 'rekod'; d.close(); };
+      el('dN').onclick = function () { d.close(); };
+      d.onclose = function () { d.onclose = null; pergi(ke); };
+    }).catch(function (x) { el('dB').disabled = false; mesej('r2', x.message); });
+  };
+}
+function mesej2(d, t) { var m = d.querySelector('.mesej'); m.className = 'mesej bad'; m.textContent = t; }
+
+/* ---- Pengesahan ketua ---- */
+function papSah() {
+  main.innerHTML = '<h1>Pengesahan tuntutan</h1><p class="dim">Tuntutan yang menunggu pengesahan anda.</p><div id="r">Memuatkan…</div>';
+  api('rekod').then(function (d) {
+    if (!el('r')) return;
+    var a = d.filter(function (r) { return r.bolehSah; });
+    el('r').innerHTML = a.length ? a.map(function (r) {
+      return '<div class="rek" data-id="' + esc(r.id) + '"><div><b>' + esc(r.nama) + '</b><div>' + namaBulan(r.bulan) + ' · ' + esc(r.program) + '</div><div class="dim">Dihantar ' + esc(r.dicipta) + (r.emelKetua === saya.emel ? '' : ' kepada ' + esc(r.namaKetua)) + '</div></div><div class="pct">' + r.jumlahJam + ' jam<small>' + r.baris.length + ' tugasan</small></div><div class="aksi"><button class="btn kecil">Semak</button></div></div>';
+    }).join('') : '<p>Tiada tuntutan yang menunggu pengesahan.</p>';
+    el('r').onclick = function (e) { if (e.target.tagName === 'BUTTON') semakSah(a.filter(function (r) { return r.id === e.target.closest('.rek').dataset.id; })[0]); };
+  }).catch(function (e) { if (el('r')) mesej('r', e.message); });
+}
+function semakSah(r) {
+  main.innerHTML = '<p><button class="btn dua kecil" id="bB">Kembali ke senarai</button></p><h1>' + esc(r.nama) + '</h1><p>Tuntutan bagi bulan <b>' + namaBulan(r.bulan) + '</b><br>' + esc(r.jawatan) + ' · ' + esc(r.program) + '</p>' +
+    (r.amaran.length ? '<div class="mesej bad"><b>Semak waktu yang mungkin dituntut dua kali:</b><br>' + r.amaran.map(esc).join('<br>') + '</div>' : '') +
+    '<h2>Butiran tugasan</h2>' + jadualTugasan(r.baris) + '<p style="margin-top:12px">Jumlah: <b>' + r.jumlahJam + ' jam</b></p><p><button class="btn dua kecil" id="bP">Muat turun PDF</button></p>' +
+    '<h2>Pengesahan Ketua/Pengetua</h2><div class="grid"><label>Nama<input readonly value="' + esc(saya.nama) + '"></label><label>Jawatan<input id="jS" maxlength="200" value="' + esc(saya.jawatan) + '"></label></div><div style="margin-top:16px">' + kanvas('ttK', 'Tandatangan Ketua/Pengetua') + '</div><p class="dim" style="margin-top:8px">Cop kolej dan tarikh hari ini dicetak pada borang selepas disahkan.</p><div id="r2s"></div>' +
+    '<div class="kanan" style="justify-content:flex-start"><button class="btn" id="bS">Sahkan tuntutan</button><button class="btn dua" id="bK">Kembalikan untuk dibetulkan</button></div>';
+  window.scrollTo(0, 0); var p = buatPad('ttK');
+  el('bB').onclick = function () { pergi('sah'); };
+  el('bP').onclick = function (e) { sibuk(e.target, api('pdf', { id: r.id })).then(muatTurun).catch(ralatDlg); };
+  el('bS').onclick = function (e) {
+    var j = el('jS').value.trim();
+    if (!j || !p.ada) { mesej('r2s', j ? 'Tandatangan diperlukan.' : 'Sila isi jawatan anda.'); return; }
+    mesej('r2s', ''); el('bK').disabled = true;
+    sibuk(e.target, api('sahkan', { id: r.id, jawatan: j, ttKetua: p.data() })).then(function (x) { saya.jawatan = j; selesaiSah('Tuntutan disahkan', x); }).catch(function (x) { el('bK').disabled = false; mesej('r2s', x.message); });
+  };
+  el('bK').onclick = function () {
+    var d = el('dlg');
+    d.innerHTML = '<h1>Kembalikan tuntutan?</h1><form id="fe"><label>Apa yang perlu dibetulkan?<textarea name="sebab" required maxlength="1000"></textarea></label><p class="dim" style="margin-top:6px">Sebab ini diemel kepada ' + esc(r.nama) + '.</p><div id="r2"></div><div class="kanan"><button type="button" class="btn dua" id="dB">Batal</button><button class="btn" id="dS">Kembalikan</button></div></form>';
+    d.showModal(); el('dB').onclick = function () { d.close(); };
+    el('fe').onsubmit = function (e) { e.preventDefault(); sibuk(el('dS'), api('kembalikan', { id: r.id, sebab: e.target.elements.sebab.value })).then(function (x) { d.close(); selesaiSah('Tuntutan dikembalikan', x); }).catch(function (x) { mesej('r2', x.message); }); };
+  };
+}
+function selesaiSah(tajuk, r) {
+  var d = el('dlg'), gagal = r.statusEmel.indexOf('Dihantar') !== 0;
+  d.innerHTML = '<h1>' + tajuk + '</h1><p>' + esc(r.nama) + ' · ' + namaBulan(r.bulan) + '</p><div class="mesej ' + (gagal ? 'bad' : 'ok') + '">E-mel kepada pemohon: ' + esc(r.statusEmel) + (gagal ? '. Cuba hantar semula dari tab Rekod.' : '') + '</div><div class="kanan"><button class="btn" id="dN">Selesai</button></div>';
+  el('dN').onclick = function () { d.close(); };
+  d.onclose = function () { d.onclose = null; pergi('sah'); }; d.showModal();
+}
+
+/* ---- Rekod ---- */
+function papRekod() {
+  main.innerHTML = '<h1>Rekod tuntutan</h1><p class="dim">' + (saya.admin ? 'Semua tuntutan.' : saya.ketua ? 'Tuntutan anda dan tuntutan yang dihantar kepada anda.' : 'Tuntutan anda.') + '</p><div id="r">Memuatkan…</div>';
+  api('rekod').then(function (d) {
+    rekod = d; if (!el('r')) return;
+    var bln = []; d.forEach(function (x) { if (bln.indexOf(x.bulan) < 0) bln.push(x.bulan); }); bln.sort().reverse();
+    el('r').innerHTML = '<div class="grid"><label>Bulan<select id="fS"><option value="">Semua bulan</option>' + bln.map(function (b) { return '<option value="' + b + '">' + namaBulan(b) + '</option>'; }).join('') + '</select></label><label>Status<select id="fP"><option value="">Semua status</option>' + pilihan(['Menunggu pengesahan', 'Disahkan', 'Dikembalikan']) + '</select></label>' +
+      '<label class="penuh"' + (saya.ketua ? '' : ' hidden') + '>Cari nama atau program<input id="fC" type="search"></label></div><div id="hasil"></div>';
+    el('fS').onchange = el('fP').onchange = el('fC').oninput = tapis; tapis();
+  }).catch(function (e) { if (el('r')) mesej('r', e.message); });
+}
+function tapis() {
+  var s = el('fS').value, g = el('fP').value, c = el('fC').value.toLowerCase();
+  var d = rekod.filter(function (r) { return (!s || r.bulan === s) && (!g || r.status === g) && (r.nama + ' ' + r.program).toLowerCase().indexOf(c) >= 0; });
+  var bil = function (t) { return d.filter(function (r) { return r.status === t; }); };
+  var sah = bil('Disahkan'), h = '';
+  if (d.length) h = '<div class="angka"><div><b>' + d.length + '</b>tuntutan</div><div><b>' + bil('Menunggu pengesahan').length + '</b>menunggu</div><div><b>' + sah.length + '</b>disahkan</div><div><b>' + Math.round(sah.reduce(function (n, r) { return n + r.jumlahJam; }, 0) * 100) / 100 + '</b>jam disahkan</div></div>';
+  h += d.length ? d.map(function (r) {
+    return '<div class="rek" data-id="' + esc(r.id) + '"><div><b>' + esc(r.nama) + '</b> ' + lencana(r.status) + '<div>' + namaBulan(r.bulan) + ' · ' + esc(r.program) + '</div><div class="dim">Dihantar ' + esc(r.dicipta) + ' · Ketua/Pengetua: ' + esc(r.namaKetua) + (r.status === 'Disahkan' ? ' (' + tkh(r.tarikhSah) + ')' : '') + '</div><div class="dim">E-mel: ' + esc(r.statusEmel) + '</div>' +
+      (r.status === 'Dikembalikan' ? '<div class="t2">Sebab: ' + esc(r.sebab) + '</div>' : '') + '</div><div class="pct">' + r.jumlahJam + ' jam<small>' + r.baris.length + ' tugasan</small></div>' +
+      '<details style="grid-column:1/-1;margin:8px 0 0"><summary>Butiran tugasan</summary>' + jadualTugasan(r.baris) + '</details><div class="aksi">' + (r.milik && r.status === 'Dikembalikan' ? '<button class="btn kecil" data-a="betul">Betulkan dan hantar semula</button>' : '') +
+      '<button class="btn dua kecil" data-a="pdf">Muat turun PDF</button><button class="btn dua kecil" data-a="emel">' + (r.statusEmel.indexOf('Dihantar') === 0 ? 'Hantar semula e-mel' : 'Hantar e-mel') + '</button>' +
+      (saya.admin ? '<a class="btn dua kecil" target="_blank" rel="noopener" href="' + esc(r.pdfUrl) + '">Buka di Drive</a><button class="btn dua kecil" data-a="padam">Padam</button>' : '') + '</div></div>';
+  }).join('') : '<p style="margin-top:20px">Tiada tuntutan untuk pilihan ini.</p>';
+  el('hasil').innerHTML = h;
+  el('hasil').onclick = function (e) {
+    var a = e.target.dataset.a; if (!a) return;
+    var id = e.target.closest('.rek').dataset.id, r = rekod.filter(function (x) { return x.id === id; })[0];
+    if (a === 'pdf') return sibuk(e.target, api('pdf', { id: id })).then(muatTurun).catch(ralatDlg);
+    if (a === 'betul') {
+      if (!draf()[id]) simpanDraf(id, { _id: id, betul: r.sebab, bulan: r.bulan, jawatan: r.jawatan, program: r.program, emelKetua: r.emelKetua, baris: r.baris });
+      borangId = id; pergi('borang'); return;
+    }
+    if (a === 'padam') return tanya('Padam rekod ini?', 'Tuntutan ' + r.nama + ' bagi ' + namaBulan(r.bulan) + ' akan dipadam daripada sistem dan tidak boleh dikembalikan. PDF dipindahkan ke Trash dalam Google Drive.', 'Padam rekod', function () {
+      return api('padamRekod', { id: id }).then(function () { rekod.splice(rekod.indexOf(r), 1); tapis(); });
+    });
+    var siapa = r.status === 'Menunggu pengesahan' ? r.namaKetua + ' (' + r.emelKetua + ')' : r.nama + ' (' + r.emelPemohon + ')';
+    tanya('Hantar e-mel?', 'E-mel tentang tuntutan ' + namaBulan(r.bulan) + ' akan dihantar kepada ' + siapa + '.', 'Hantar e-mel', function () { return api('emel', { id: id }).then(function (b) { rekod[rekod.indexOf(r)] = b; tapis(); }); });
+  };
+}
+function tanya(tajuk, teks, butang, fn) {
+  var d = el('dlg');
+  d.innerHTML = '<h1>' + esc(tajuk) + '</h1><p>' + esc(teks) + '</p><div class="kanan"><button class="btn dua" id="dB">Batal</button><button class="btn" id="dS">' + esc(butang) + '</button></div>';
+  d.showModal(); el('dB').onclick = function () { d.close(); };
+  el('dS').onclick = function (x) { sibuk(x.target, fn()).then(function () { d.close(); }).catch(ralatDlg); };
+}
+function ralatDlg(e) { var d = el('dlg'); d.innerHTML = '<h1>Tidak berjaya</h1><p>' + esc(e.message) + '</p><div class="kanan"><button class="btn" id="dB">Tutup</button></div>'; if (!d.open) d.showModal(); el('dB').onclick = function () { d.close(); }; }
+
+/* ---- Urus ---- */
+function papUrus() { main.innerHTML = '<h1>Urus sistem</h1><div id="r">Memuatkan…</div>'; api('urus').then(lukisUrus).catch(function (e) { if (el('r')) mesej('r', e.message); }); }
+function lukisUrus(d) {
+  if (!el('r')) return;
+  var jad = function (k, b) { return '<div class="skrol"><table><thead><tr>' + k.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + (b.join('') || '<tr><td colspan="' + k.length + '">Belum ada.</td></tr>') + '</tbody></table></div>'; };
+  el('r').innerHTML = '<p><a class="btn dua kecil" target="_blank" rel="noopener" href="' + esc(d.folderUrl) + '">Folder PDF di Drive</a> <a class="btn dua kecil" target="_blank" rel="noopener" href="' + esc(d.sheetUrl) + '">Pangkalan data (Sheets)</a></p><p class="dim">Hanya pentadbir boleh membuka halaman ini, folder PDF dan pangkalan data.</p><div id="r3"></div>' +
+    '<h2>Pengguna (' + d.pengguna.length + ')</h2><p class="dim">Pemohon menghantar tuntutan sendiri. Ketua juga boleh mengesahkan tuntutan yang dihantar kepadanya. Pentadbir boleh mengesahkan dan melihat semua tuntutan. Kongsikan pautan sistem sahaja; mereka boleh meminta kod sendiri di halaman log masuk.</p>' + jad(['Nama', 'Kod akses', ''], d.pengguna.map(function (p, i) { return '<tr><td><b>' + esc(p.nama) + '</b>' + (p.peranan === 'Pemohon' ? '' : ' (' + esc(p.peranan) + ')') + '<div class="dim">' + esc(p.emel) + (p.jawatan ? ' · ' + esc(p.jawatan) : '') + '</div></td><td><code>' + esc(p.kod) + '</code></td><td class="n"><button class="btn dua kecil" data-i="' + i + '">Sunting</button></td></tr>'; })) +
+    '<h2>Tambah pengguna</h2><form data-t="tambahPengguna">' + medanPengguna({}) + '<p style="margin-top:12px"><button class="btn">Tambah pengguna</button></p></form>' +
+    '<h2>Tambah ramai sekali gus</h2><form data-t="ramai"><label>Satu orang satu baris: Nama, e-mel, jawatan<textarea name="teks" required placeholder="Ahmad bin Ali, ahmad@contoh.my, Pensyarah"></textarea></label><p class="dim" style="margin-top:6px">Boleh juga disalin terus daripada tiga lajur dalam Sheets atau Excel. Semua ditambah sebagai Pemohon.</p><p><button class="btn">Tambah semua</button></p></form>';
+  [].forEach.call(main.querySelectorAll('[data-i]'), function (b) { b.onclick = function () { suntingDlg(d.pengguna[b.dataset.i]); }; });
+  [].forEach.call(main.querySelectorAll('form'), function (f) {
+    f.onsubmit = function (e) {
+      e.preventDefault(); var o = {}; new FormData(f).forEach(function (v, k) { o[k] = v; });
+      var t = f.dataset.t;
+      if (t === 'tambahPengguna') o = { senarai: [o] };
+      if (t === 'ramai') { t = 'tambahPengguna'; o = { senarai: pecah(o.teks) }; }
+      sibuk(f.querySelector('button'), api(t, o)).then(function (x) {
+        lukisUrus(x);
+        var l = x.langkau || [];
+        mesej('r3', (x.langkau ? x.tambah + ' pengguna ditambah.' : 'Berjaya disimpan.') + (l.length ? ' Tidak ditambah: ' + l.join(' | ') : ''), l.length ? 'bad' : 'ok'); el('r3').scrollIntoView({ block: 'center' }); }).catch(ralatDlg);
+    };
+  });
+}
+
+function pecah(t) {
+  return t.split(/\r?\n/).filter(function (b) { return b.trim(); }).map(function (b) {
+    // Nama boleh mengandungi koma, jadi cari medan e-mel dahulu.
+    var m = b.split(b.indexOf('\t') >= 0 ? '\t' : ',').map(function (x) { return x.trim(); }), i = 0;
+    while (i < m.length && m[i].indexOf('@') < 0) i++;
+    return { nama: m.slice(0, i).join(', '), emel: m[i] || '', jawatan: m.slice(i + 1).join(', ') };
+  });
+}
+function medanPengguna(p) {
+  return '<div class="grid"><label>Nama<input name="nama" required value="' + esc(p.nama) + '"></label><label>E-mel<input name="emel" type="email" required value="' + esc(p.emel) + '"></label><label>Jawatan<input name="jawatan" maxlength="200" value="' + esc(p.jawatan) + '"></label><label>Peranan<select name="peranan">' + pilihan(['Pemohon', 'Ketua', 'Pentadbir'], p.peranan) + '</select></label></div>';
+}
+function suntingDlg(p) {
+  var d = el('dlg'), diri = p.emel.toLowerCase() === saya.emel;
+  d.innerHTML = '<h1>Sunting pengguna</h1><form id="fe">' + medanPengguna(p) + '<div id="r2"></div><div class="kanan">' + (diri ? '' : '<button type="button" class="btn dua" id="dP">Padam</button><button type="button" class="btn dua" id="dK">Tukar kod</button>') + '<button type="button" class="btn dua" id="dB">Batal</button><button class="btn" id="dS">Simpan</button></div></form>';
+  d.showModal(); el('dB').onclick = function () { d.close(); };
+  if (!diri) {
+    el('dP').onclick = function () { d.close(); tanya('Padam pengguna ini?', p.nama + ' tidak lagi boleh log masuk. Tuntutan yang sudah disimpan dikekalkan.', 'Padam pengguna', function () { return api('padamPengguna', { emel: p.emel }).then(lukisUrus); }); };
+    el('dK').onclick = function () { d.close(); tanya('Tukar kod akses?', 'Kod lama ' + p.nama + ' akan berhenti berfungsi serta-merta.', 'Tukar kod', function () { return api('kodBaharu', { emel: p.emel }).then(lukisUrus); }); };
+  }
+  el('fe').onsubmit = function (e) {
+    e.preventDefault(); var o = { emelAsal: p.emel }; new FormData(e.target).forEach(function (v, k) { o[k] = v; });
+    sibuk(el('dS'), api('suntingPengguna', o)).then(function (x) { if (diri) { saya.emel = o.emel.trim().toLowerCase(); saya.nama = o.nama; saya.jawatan = o.jawatan; } d.close(); lukisUrus(x); }).catch(function (x) { mesej('r2', x.message); });
+  };
+}
+
+{ try { kod = sessionStorage.getItem('tuntutan:kod') || ''; } catch (e) {} kod = kod || ambil('tuntutan:kod') || ''; if (kod) { main.innerHTML = '<p>Memuatkan…</p>'; mula().catch(function (e) { papMasuk(e.message); }); } else papMasuk(); }
+</script></body></html>
